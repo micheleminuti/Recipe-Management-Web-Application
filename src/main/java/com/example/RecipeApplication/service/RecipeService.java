@@ -1,9 +1,17 @@
 package com.example.RecipeApplication.service;
 
 import com.example.RecipeApplication.dto.RecipeDto;
+import com.example.RecipeApplication.model.Recipe;
 
 import java.util.List;
 
 public interface RecipeService{
+
     List<RecipeDto> findAllRecipes();
+
+    Recipe saveRecipe(Recipe recipe);
+
+    RecipeDto findRecipeById(long recipeId);
+
+    void updateRecipe(RecipeDto recipe);
 }

@@ -21,6 +21,7 @@ public class Recipe {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+    private String photoUrl;
     private String dishType;      // "Appetizer", "Main Course", "Dessert"
     private String ingredients;   // "Pasta, Tomato, Basil"
     private int preparationTime;  // Time in minutes

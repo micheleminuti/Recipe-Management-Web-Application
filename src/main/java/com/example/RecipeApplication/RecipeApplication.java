@@ -11,3 +11,6 @@ public class RecipeApplication {
 	}
 
 }
+
+// http://localhost:8080
+// http://localhost:8080/h2-console.

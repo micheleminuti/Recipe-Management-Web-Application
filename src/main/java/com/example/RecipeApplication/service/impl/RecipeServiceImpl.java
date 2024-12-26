@@ -4,12 +4,14 @@ import com.example.RecipeApplication.dto.RecipeDto;
 import com.example.RecipeApplication.model.Recipe;
 import com.example.RecipeApplication.repository.RecipeRepository;
 import com.example.RecipeApplication.service.RecipeService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 public class RecipeServiceImpl implements RecipeService {
 
@@ -26,10 +28,41 @@ public class RecipeServiceImpl implements RecipeService {
         return recipes.stream().map((recipe) -> mapToRecipeDto(recipe)).collect(Collectors.toList());
     }
 
+    @Override
+    public Recipe saveRecipe(Recipe recipe) {
+        return recipeRepository.save(recipe);
+    }
+
+    @Override
+    public RecipeDto findRecipeById(long recipeId) {
+        Recipe recipe = recipeRepository.findById(recipeId).get();
+        return mapToRecipeDto(recipe);
+    }
+
+    @Override
+    public void updateRecipe(RecipeDto recipeDto) {
+        Recipe recipe = mapToRecipe(recipeDto);
+        recipeRepository.save(recipe);
+    }
+
+    private Recipe mapToRecipe(RecipeDto recipe) {
+        Recipe recipeDto = Recipe.builder()
+                .id(recipe.getId())
+                .name(recipe.getName())
+                .photoUrl(recipe.getPhotoUrl())
+                .dishType(recipe.getDishType())
+                .ingredients(recipe.getIngredients())
+                .preparationTime(recipe.getPreparationTime())
+                .instructions(recipe.getInstructions())
+                .build();
+        return recipeDto;
+    }
+
     private RecipeDto mapToRecipeDto(Recipe recipe) {
         RecipeDto recipeDto = RecipeDto.builder()
                 .id(recipe.getId())
                 .name(recipe.getName())
+                .photoUrl(recipe.getPhotoUrl())
                 .dishType(recipe.getDishType())
                 .ingredients(recipe.getIngredients())
                 .preparationTime(recipe.getPreparationTime())
