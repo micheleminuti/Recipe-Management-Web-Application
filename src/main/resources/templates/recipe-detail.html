@@ -1,0 +1,102 @@
+<html xmlns:th="http://thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+
+<head>
+  <title>Recipe create</title>
+</head>
+
+
+<body class="d-flex flex-column">
+
+
+  <!-- Page Content-->
+  <section layout:fragment="body">
+
+
+    <!-- Page header with logo and tagline-->
+    <header class="py-5 bg-light border-bottom mb-4">
+      <div class="container">
+        <div class="text-center my-5">
+          <h1 class="fw-bolder" th:text="${recipe.name}"></h1>
+          <p class="lead mb-0" id="tagline"></p>
+        </div>
+      </div>
+    </header>
+
+    <script>
+      // Array di frasi
+      const phrases = [
+        "A journey of flavors awaits you: let yourself be inspired by this unique recipe!",
+        "Prepare this dish with simplicity and conquer every palate!",
+        "Simple ingredients, surprising results: discover how to make it.",
+        "Bring to life an unforgettable culinary experience with this recipe.",
+        "Bring the magic of flavors to your table with this special creation.",
+        "A timeless classic, perfect for any occasion: find out more!",
+        "Cook with love and create a dish that will make anyone who tastes it happy.",
+        "Experience the perfect combination of taste and simplicity.",
+        "A little masterpiece to create in your kitchen: try it now!",
+        "The recipe you've been looking for to impress with simplicity and flavor.",
+        "Indulge in the perfect balance of ingredients for an extraordinary dish.",
+        "Transform everyday ingredients into something extraordinary with this recipe.",
+        "A culinary delight that will impress your guests and delight your senses."
+      ];
+
+
+      // Seleziona una frase casuale
+      const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+
+      // Inserisci la frase nel paragrafo
+      document.getElementById('tagline').textContent = randomPhrase;
+    </script>
+
+
+
+    <!-- Page content-->
+    <div class="container">
+      <div class="row">
+        <!-- Blog entries-->
+        <div class="col-lg-8">
+          <!-- Featured blog post-->
+          <div class="card mb-4">
+            <a href="#!"><img class="card-img-top" th:src="${recipe.photoUrl}" alt="..." /></a>
+            <div class="card-body">
+              <div class="small text-muted" th:text="${recipe.dishType}" ></div>
+              <h2 class="card-title">Recipe</h2>
+              <p class="card-text" th:text="${recipe.instructions}"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side widgets-->
+        <div class="col-lg-4">
+
+          <!-- time Preparation widget-->
+          <div class="card mb-4">
+            <div class="card-header">Preparation time</div>
+            <div class="card-body" th:text="${recipe.preparationTime}"></div>
+          </div>
+
+          <!-- ingredients widget-->
+          <div class="card mb-4">
+            <div class="card-header">Ingredients</div>
+            <div class="card-body" th:text="${recipe.ingredients}"></div>
+          </div>
+
+          <!-- Delete Button -->
+          <div class="d-grid mt-4">
+            <a class="btn btn-danger" th:href="@{/recipes/{recipeId}/delete(recipeId=${recipe.id})}" role="button">Delete</a>
+          </div>
+
+
+        </div>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</body>
+</html>

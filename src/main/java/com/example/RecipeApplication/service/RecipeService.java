@@ -9,9 +9,11 @@ public interface RecipeService{
 
     List<RecipeDto> findAllRecipes();
 
-    Recipe saveRecipe(Recipe recipe);
+    Recipe saveRecipe(RecipeDto recipeDto);
 
     RecipeDto findRecipeById(long recipeId);
 
     void updateRecipe(RecipeDto recipe);
+
+    void delete(long recipeId);
 }

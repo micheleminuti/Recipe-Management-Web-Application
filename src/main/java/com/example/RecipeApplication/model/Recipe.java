@@ -22,9 +22,9 @@ public class Recipe {
     private Long id;
     private String name;
     private String photoUrl;
-    private String dishType;      // "Appetizer", "Main Course", "Dessert"
-    private String ingredients;   // "Pasta, Tomato, Basil"
-    private int preparationTime;  // Time in minutes
-    private String instructions;  // Recipe preparation instructions
+    private String dishType;
+    private String ingredients;
+    private String preparationTime;
+    private String instructions;
 }
 

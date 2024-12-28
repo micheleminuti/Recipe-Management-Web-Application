@@ -1,5 +1,7 @@
 package com.example.RecipeApplication.dto;
 
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Data;
 
@@ -8,10 +10,16 @@ import lombok.Data;
 
 public class RecipeDto {
     private Long id;
+    @NotEmpty(message = "Name should not be empty")
     private String name;
+    @NotEmpty(message = "Photo URL should not be empty")
     private String photoUrl;
-    private String dishType;      // "Appetizer", "Main Course", "Dessert"
-    private String ingredients;   // "Pasta, Tomato, Basil"
-    private int preparationTime;  // Time in minutes
-    private String instructions;  // Recipe preparation instructions
+    @NotEmpty(message = "Dish type should not be empty")
+    private String dishType;
+    @NotEmpty(message = "Ingredients should not be empty")
+    private String ingredients;
+    @NotEmpty(message = "Preparation time should not be empty")
+    private String preparationTime;
+    @NotEmpty(message = "Instruction should not be empty")
+    private String instructions;
 }

@@ -29,6 +29,7 @@
                     name="name"
                     th:field="*{name}"
                     placeholder="Enter recipe name">
+            <p th:if="${#fields.hasErrors('name')}" class="text-danger" th:errors="*{name}"></p>
           </div>
 
           <!-- Foto URL -->
@@ -41,6 +42,7 @@
                     name="photoUrl"
                     th:field="*{photoUrl}"
                     placeholder="Enter photo URL">
+            <p th:if="${#fields.hasErrors('photoUrl')}" class="text-danger" th:errors="*{photoUrl}"></p>
           </div>
 
           <!-- Tipo di piatto -->
@@ -53,6 +55,7 @@
                     name="dishType"
                     th:field="*{dishType}"
                     placeholder="Enter dish type">
+            <p th:if="${#fields.hasErrors('dishType')}" class="text-danger" th:errors="*{dishType}"></p>
           </div>
 
           <!-- Ingredienti -->
@@ -65,19 +68,20 @@
                     name="ingredients"
                     th:field="*{ingredients}"
                     placeholder="Enter ingredients">
+            <p th:if="${#fields.hasErrors('ingredients')}" class="text-danger" th:errors="*{ingredients}"></p>
           </div>
 
           <!-- Tempo di preparazione -->
           <div class="form-group col-md-6">
             <label for="preparationTime">Preparation time</label>
             <input
-                    type="number"
+                    type="text"
                     class="form-control"
                     id="preparationTime"
                     name="preparationTime"
                     th:field="*{preparationTime}"
-                    placeholder="Enter preparation time"
-                    min="1" step="1">
+                    placeholder="Enter preparation time">
+            <p th:if="${#fields.hasErrors('preparationTime')}" class="text-danger" th:errors="*{preparationTime}"></p>
           </div>
 
           <!-- Istruzioni -->
@@ -90,6 +94,7 @@
                     name="instructions"
                     th:field="*{instructions}"
                     placeholder="Enter instructions">
+            <p th:if="${#fields.hasErrors('instructions')}" class="text-danger" th:errors="*{instructions}"></p>
           </div>
 
 

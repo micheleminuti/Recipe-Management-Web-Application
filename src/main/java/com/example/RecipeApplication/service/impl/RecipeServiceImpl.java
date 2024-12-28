@@ -29,7 +29,8 @@ public class RecipeServiceImpl implements RecipeService {
     }
 
     @Override
-    public Recipe saveRecipe(Recipe recipe) {
+    public Recipe saveRecipe(RecipeDto recipeDto) {
+        Recipe recipe = mapToRecipe(recipeDto);
         return recipeRepository.save(recipe);
     }
 
@@ -43,6 +44,11 @@ public class RecipeServiceImpl implements RecipeService {
     public void updateRecipe(RecipeDto recipeDto) {
         Recipe recipe = mapToRecipe(recipeDto);
         recipeRepository.save(recipe);
+    }
+
+    @Override
+    public void delete(long recipeId) {
+        recipeRepository.deleteById(recipeId);
     }
 
     private Recipe mapToRecipe(RecipeDto recipe) {
