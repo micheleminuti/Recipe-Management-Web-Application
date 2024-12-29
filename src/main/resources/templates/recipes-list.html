@@ -25,6 +25,22 @@
                 <p class="lead fw-normal text-muted mb-0">Recipes</p>
             </div>
             <div class="row gx-5">
+
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <form th:action="@{/recipes/search}" method="GET" class="mb-4">
+                                <input name="query"
+                                       class="form-control"
+                                       type="search"
+                                       placeholder="Search recipes "
+                                       aria-label="Search">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
                 <div th:each="recipe : ${recipes}" class="col-lg-6 mb-2">
                     <div class="position-relative mb-3">
                         <img class="img-fluid rounded-3 mb-3 recipe-image" th:src="${recipe.photoUrl}" alt="..." />

@@ -12,23 +12,15 @@ import java.util.List;
 public interface RecipeRepository extends JpaRepository<Recipe, Long> {
 
 
-    // Trova ricette per nome (case-insensitive)
-    List<Recipe> findByNameIgnoreCase(String name);
-
-/*
-    // Trova ricette per tipo di piatto (dishType)
-    List<Recipe> findByDishType(String dishType);
-
-    // Trova ricette che contengono un certo ingrediente
-    List<Recipe> findByIngredientsContainingIgnoreCase(String ingredient);
-
-    // Trova ricette con tempo di preparazione massimo specificato
-    List<Recipe> findByPreparationTimeLessThanEqual(int maxPreparationTime);
-
-    // Trova ricette che contengono più ingredienti specifici
-    @Query("SELECT r FROM Recipe r WHERE r.ingredients LIKE %:ingredient1% AND r.ingredients LIKE %:ingredient2%")
-    List<Recipe> findByMultipleIngredients(@Param("ingredient1") String ingredient1, @Param("ingredient2") String ingredient2);
-*/
+    @Query("""
+    SELECT r 
+    FROM Recipe r 
+    WHERE LOWER(r.name) LIKE LOWER(CONCAT('%', :query, '%')) 
+       OR LOWER(r.dishType) LIKE LOWER(CONCAT('%', :query, '%')) 
+       OR LOWER(r.preparationTime) LIKE LOWER(CONCAT('%', :query, '%')) 
+       OR LOWER(r.ingredients) LIKE LOWER(CONCAT('%', :query, '%'))
+    """)
+    List<Recipe> searchRecipes(String query);
 }
 
 

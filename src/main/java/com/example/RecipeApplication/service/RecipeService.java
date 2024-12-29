@@ -16,4 +16,6 @@ public interface RecipeService{
     void updateRecipe(RecipeDto recipe);
 
     void delete(long recipeId);
+
+    List<RecipeDto> searchRecipes(String query);
 }
