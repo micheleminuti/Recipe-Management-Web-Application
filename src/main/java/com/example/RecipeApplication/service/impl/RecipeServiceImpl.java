@@ -2,7 +2,10 @@ package com.example.RecipeApplication.service.impl;
 
 import com.example.RecipeApplication.dto.RecipeDto;
 import com.example.RecipeApplication.model.Recipe;
+import com.example.RecipeApplication.model.UserEntity;
 import com.example.RecipeApplication.repository.RecipeRepository;
+import com.example.RecipeApplication.repository.UserRepository;
+import com.example.RecipeApplication.security.SecurityUtil;
 import com.example.RecipeApplication.service.RecipeService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,8 +20,11 @@ public class RecipeServiceImpl implements RecipeService {
 
     private RecipeRepository recipeRepository;
 
+    private UserRepository userRepository;
+
     @Autowired
-    public RecipeServiceImpl(RecipeRepository recipeRepository) {
+    public RecipeServiceImpl(RecipeRepository recipeRepository, UserRepository userRepository) {
+        this.userRepository = userRepository;
         this.recipeRepository = recipeRepository;
     }
 
@@ -30,7 +36,10 @@ public class RecipeServiceImpl implements RecipeService {
 
     @Override
     public Recipe saveRecipe(RecipeDto recipeDto) {
+        String username = SecurityUtil.getSessionUser();
+        UserEntity user = userRepository.findByUsername(username);
         Recipe recipe = mapToRecipe(recipeDto);
+        recipe.setCreatedBy(user);
         return recipeRepository.save(recipe);
     }
 
@@ -42,7 +51,10 @@ public class RecipeServiceImpl implements RecipeService {
 
     @Override
     public void updateRecipe(RecipeDto recipeDto) {
+        String username = SecurityUtil.getSessionUser();
+        UserEntity user = userRepository.findByUsername(username);
         Recipe recipe = mapToRecipe(recipeDto);
+        recipe.setCreatedBy(user);
         recipeRepository.save(recipe);
     }
 
@@ -66,6 +78,7 @@ public class RecipeServiceImpl implements RecipeService {
                 .ingredients(recipe.getIngredients())
                 .preparationTime(recipe.getPreparationTime())
                 .instructions(recipe.getInstructions())
+                .createdBy(recipe.getCreatedBy())
                 .build();
         return recipeDto;
     }
@@ -79,6 +92,7 @@ public class RecipeServiceImpl implements RecipeService {
                 .ingredients(recipe.getIngredients())
                 .preparationTime(recipe.getPreparationTime())
                 .instructions(recipe.getInstructions())
+                .createdBy(recipe.getCreatedBy())
                 .build();
         return recipeDto;
     }

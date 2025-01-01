@@ -2,7 +2,10 @@ package com.example.RecipeApplication.controller;
 
 import com.example.RecipeApplication.dto.RecipeDto;
 import com.example.RecipeApplication.model.Recipe;
+import com.example.RecipeApplication.model.UserEntity;
+import com.example.RecipeApplication.security.SecurityUtil;
 import com.example.RecipeApplication.service.RecipeService;
+import com.example.RecipeApplication.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -17,15 +20,24 @@ public class RecipeController {
 
     private RecipeService recipeService;
 
+    private UserService userService;
+
     @Autowired
-    public RecipeController(RecipeService recipeService) {
+    public RecipeController(RecipeService recipeService, UserService userService) {
+        this.userService = userService;
         this.recipeService = recipeService;
     }
 
     @GetMapping("/recipes")
     public String listRecipes(Model model){
-
+        UserEntity user = new UserEntity();
         List<RecipeDto> recipes = recipeService.findAllRecipes();
+        String username = SecurityUtil.getSessionUser();
+        if (username != null) {
+            user = userService.findByUsername(username);
+            model.addAttribute("user", user);
+        }
+        model.addAttribute("user", user);
         model.addAttribute("recipes", recipes);
         return "recipes-list";
 
@@ -33,7 +45,14 @@ public class RecipeController {
 
     @GetMapping("/recipes/{recipeId}")
     public String recipeDetail(@PathVariable ("recipeId") long recipeId, Model model){
+        UserEntity user = new UserEntity();
         RecipeDto recipeDto = recipeService.findRecipeById(recipeId);
+        String username = SecurityUtil.getSessionUser();
+        if (username != null) {
+            user = userService.findByUsername(username);
+            model.addAttribute("user", user);
+        }
+        model.addAttribute("user", user);
         model.addAttribute("recipe", recipeDto);
         return "recipe-detail";
     }

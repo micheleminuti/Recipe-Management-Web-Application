@@ -20,13 +20,14 @@
     <!-- Page Content-->
     <section layout:fragment="body" class="py-5">
         <div class="container px-5 my-5">
+            <div th:if="${param.success}" class="alert alert-success">You are registered successfully!</div>
             <div class="text-center mb-5">
                 <h1 class="fw-bolder">My Cookbook</h1>
                 <p class="lead fw-normal text-muted mb-0">Recipes</p>
             </div>
             <div class="row gx-5">
 
-                <div class="container">
+                <div class="container mb-5">
                     <div class="row justify-content-center">
                         <div class="col-md-6">
                             <form th:action="@{/recipes/search}" method="GET" class="mb-4">
@@ -49,7 +50,9 @@
 
                     <div class="button-container d-flex gap-2 mb-3">
                         <a class="btn btn-primary btn-sm" th:href="@{/recipes/{recipeId}(recipeId=${recipe.id})}">View</a>
+                        <div th:if="${user != null and recipe.createdBy != null and user.id == recipe.createdBy.id}">
                         <a class="btn btn-primary btn-sm" th:href="@{/recipes/{recipeId}/edit(recipeId=${recipe.id})}">Edit</a>
+                        </div>
                     </div>
 
                 </div>

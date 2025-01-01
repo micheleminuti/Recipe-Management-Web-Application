@@ -15,7 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 @Entity (name = "users")
 
-public class userEntity {
+public class UserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

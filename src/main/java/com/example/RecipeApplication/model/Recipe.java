@@ -26,5 +26,9 @@ public class Recipe {
     private String ingredients;
     private String preparationTime;
     private String instructions;
+
+    @ManyToOne
+    @JoinColumn(name = "created_by", nullable = false)
+    private UserEntity createdBy;
 }
 

@@ -1,5 +1,6 @@
 package com.example.RecipeApplication.dto;
 
+import com.example.RecipeApplication.model.UserEntity;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
@@ -22,4 +23,5 @@ public class RecipeDto {
     private String preparationTime;
     @NotEmpty(message = "Instruction should not be empty")
     private String instructions;
+    private UserEntity createdBy;
 }

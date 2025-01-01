@@ -21,5 +21,5 @@ public class Role {
     private Long id;
     private String name;
     @ManyToMany(mappedBy = "roles")
-    private List<userEntity> users = new ArrayList<>();
+    private List<UserEntity> users = new ArrayList<>();
 }

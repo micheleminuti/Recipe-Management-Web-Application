@@ -85,10 +85,11 @@
           </div>
 
           <!-- Delete Button -->
-          <div class="d-grid mt-4">
-            <a class="btn btn-danger" th:href="@{/recipes/{recipeId}/delete(recipeId=${recipe.id})}" role="button">Delete</a>
+          <div th:if="${user.id} == ${recipe.createdBy.id}">
+            <div class="d-grid mt-4">
+              <a class="btn btn-danger" th:href="@{/recipes/{recipeId}/delete(recipeId=${recipe.id})}" role="button">Delete</a>
+            </div>
           </div>
-
 
         </div>
 
