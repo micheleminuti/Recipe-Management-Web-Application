@@ -19,7 +19,6 @@ import java.util.List;
 public class RecipeController {
 
     private RecipeService recipeService;
-
     private UserService userService;
 
     @Autowired
@@ -28,6 +27,7 @@ public class RecipeController {
         this.recipeService = recipeService;
     }
 
+    // Handles the request to list all recipes
     @GetMapping("/recipes")
     public String listRecipes(Model model){
         UserEntity user = new UserEntity();
@@ -40,9 +40,9 @@ public class RecipeController {
         model.addAttribute("user", user);
         model.addAttribute("recipes", recipes);
         return "recipes-list";
-
     }
 
+    // Handles the request to view details of a specific recipe
     @GetMapping("/recipes/{recipeId}")
     public String recipeDetail(@PathVariable ("recipeId") long recipeId, Model model){
         UserEntity user = new UserEntity();
@@ -57,8 +57,7 @@ public class RecipeController {
         return "recipe-detail";
     }
 
-
-
+    // Returns the form to create a new recipe
     @GetMapping("/recipes/new")
     public String createRecipeForm(Model model){
         Recipe recipe = new Recipe();
@@ -66,12 +65,14 @@ public class RecipeController {
         return "recipes-create";
     }
 
+    // Handles the request to delete a recipe
     @GetMapping("/recipes/{recipeId}/delete")
     public String deleteRecipe(@PathVariable ("recipeId") long recipeId){
         recipeService.delete(recipeId);
         return "redirect:/recipes";
     }
 
+    // Handles the request to search recipes based on a query
     @GetMapping("/recipes/search")
     public String searchRecipe(@RequestParam(value = "query") String query, Model model){
         List<RecipeDto> recipes = recipeService.searchRecipes(query);
@@ -79,6 +80,7 @@ public class RecipeController {
         return "recipes-list";
     }
 
+    // Handles the request to save a new recipe
     @PostMapping("/recipes/new")
     public String saveRecipe(@Valid @ModelAttribute("recipe") RecipeDto recipeDto, BindingResult result, Model model){
         if(result.hasErrors()){
@@ -89,8 +91,7 @@ public class RecipeController {
         return "redirect:/recipes";
     }
 
-
-
+    // Returns the form to edit an existing recipe
     @GetMapping("/recipes/{recipeId}/edit")
     public String editRecipeForm(@PathVariable("recipeId") Long recipeId, Model model){
         RecipeDto recipe = recipeService.findRecipeById(recipeId);
@@ -98,6 +99,7 @@ public class RecipeController {
         return "recipes-edit";
     }
 
+    // Handles the request to update an existing recipe
     @PostMapping("/recipes/{recipeId}/edit")
     public String updateRecipe(@PathVariable("recipeId") Long recipeId,
                                @Valid @ModelAttribute("recipe") RecipeDto recipe,
@@ -109,5 +111,4 @@ public class RecipeController {
         recipeService.updateRecipe(recipe);
         return "redirect:/recipes";
     }
-
 }

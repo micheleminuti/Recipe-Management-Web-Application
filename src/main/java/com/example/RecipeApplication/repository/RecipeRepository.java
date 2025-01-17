@@ -21,6 +21,9 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long> {
        OR LOWER(r.ingredients) LIKE LOWER(CONCAT('%', :query, '%'))
     """)
     List<Recipe> searchRecipes(String query);
+
+
+
 }
 
 

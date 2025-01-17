@@ -19,7 +19,6 @@ import java.util.stream.Collectors;
 public class RecipeServiceImpl implements RecipeService {
 
     private RecipeRepository recipeRepository;
-
     private UserRepository userRepository;
 
     @Autowired
@@ -28,12 +27,14 @@ public class RecipeServiceImpl implements RecipeService {
         this.recipeRepository = recipeRepository;
     }
 
+    // Retrieves all recipes and maps them to RecipeDto
     @Override
     public List<RecipeDto> findAllRecipes() {
         List<Recipe> recipes = recipeRepository.findAll();
         return recipes.stream().map((recipe) -> mapToRecipeDto(recipe)).collect(Collectors.toList());
     }
 
+    // Saves a new recipe and associates it with the current user
     @Override
     public Recipe saveRecipe(RecipeDto recipeDto) {
         String username = SecurityUtil.getSessionUser();
@@ -43,12 +44,14 @@ public class RecipeServiceImpl implements RecipeService {
         return recipeRepository.save(recipe);
     }
 
+    // Finds a recipe by its ID and maps it to RecipeDto
     @Override
     public RecipeDto findRecipeById(long recipeId) {
         Recipe recipe = recipeRepository.findById(recipeId).get();
         return mapToRecipeDto(recipe);
     }
 
+    // Updates an existing recipe and associates it with the current user
     @Override
     public void updateRecipe(RecipeDto recipeDto) {
         String username = SecurityUtil.getSessionUser();
@@ -58,17 +61,20 @@ public class RecipeServiceImpl implements RecipeService {
         recipeRepository.save(recipe);
     }
 
+    // Deletes a recipe by its ID
     @Override
     public void delete(long recipeId) {
         recipeRepository.deleteById(recipeId);
     }
 
+    // Searches recipes based on the query string and returns them as RecipeDto
     @Override
     public List<RecipeDto> searchRecipes(String query) {
         List<Recipe> recipes = recipeRepository.searchRecipes(query);
         return recipes.stream().map((recipe) -> mapToRecipeDto(recipe)).collect(Collectors.toList());
     }
 
+    // Maps RecipeDto to Recipe entity
     private Recipe mapToRecipe(RecipeDto recipe) {
         Recipe recipeDto = Recipe.builder()
                 .id(recipe.getId())
@@ -83,6 +89,7 @@ public class RecipeServiceImpl implements RecipeService {
         return recipeDto;
     }
 
+    // Maps Recipe entity to RecipeDto
     private RecipeDto mapToRecipeDto(Recipe recipe) {
         RecipeDto recipeDto = RecipeDto.builder()
                 .id(recipe.getId())
@@ -96,5 +103,4 @@ public class RecipeServiceImpl implements RecipeService {
                 .build();
         return recipeDto;
     }
-
 }
